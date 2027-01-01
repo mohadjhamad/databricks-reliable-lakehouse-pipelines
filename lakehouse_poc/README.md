@@ -16,21 +16,6 @@ Notebooks for the experiments in the paper (E1-E4, plus E1b). Synthetic data onl
 
 `archive/` has the E1 notebook used for run 1 (don't import it). `tests/` runs the logic and control flow locally without Spark.
 
-## Changes for run 3
-
-- New `15_E1b_slow_source`. Same 4-step task as E1, but step 1 waits 120 s and step 2 waits 60 s, like a slow source system and a slow lookup (3 min in total, widget `e1b_wait_s`). The wait is a `time.sleep`, so it is simulated and has to be reported that way. It shows how much a repair saves when the expensive work is before the failed step, and checks Eq. 5 against new data.
-- 90 checks E1b (steps as expected, full rerun runs 4 steps, output equals a clean run).
-- 95 adds `fig_e1b_saving`, a LaTeX table `tab:res_e1b` with the Eq. 5 prediction, and `e1b_summary.csv`.
-- Default schema is now `lakehouse_poc_v3`, so run 2 stays as it is.
-
-## Changes since run 1
-
-- E1 rewritten. In run 1 the checkpoint repair was slower than a full rerun. The cause was the checkpoint bookkeeping: two `MERGE` commits per step plus repeated version lookups, on steps that only took 1-2 s of real work. The new version reads state and versions once per run and writes one append-only `DONE` row per step. The run-1 logic is still there as mode `checkpoint_naive` so both can be compared. There are now 3 sizes (100k, 1M, 5M orders), a `no_failure` case, and the time is split into work / state / commit. A stopped run can be resumed.
-- E2: a failure in any mode other than `append_idempotent` now stops the notebook.
-- E3: the transaction case checks that the first block failed because of the injected error.
-- E4: the Spark row split is compared with the reference rule on all rows (was a 2,000-row sample). Gold exposure is measured on the gold table.
-- 90/95: checks and outputs updated for the above. Medians are exact (`percentile`, not `percentile_approx`).
-- Default schema was changed to `lakehouse_poc_v2` for run 2, so run 1 stayed as it was.
 
 ## How to run
 
