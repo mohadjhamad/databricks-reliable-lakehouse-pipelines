@@ -1,1 +1,0 @@
-{"guid":"075eab2d-ebf7-491d-bf64-73be4e4e12d8","version":"Manifest","origId":-1,"name":"manifest.mf"}
