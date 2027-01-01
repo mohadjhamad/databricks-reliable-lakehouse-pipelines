@@ -1,0 +1,30 @@
+scenario,check,runs,passed,all_passed,status
+S1,"watchdog flags a late feed at its due time, without a job",6,6,true,PASS
+S1,watchdog flags the missing feed at the cutoff,3,3,true,PASS
+S10,registry keeps the previous release and pinned reads stay consistent,3,3,true,PASS
+S10,rerun publishes from the staged versions and completes the release,3,3,true,PASS
+S10 limit,latest-version readers saw a mixed product before recovery (expected limit),3,3,true,PASS
+S2,no duplicate or missing rows; output equals clean,9,9,true,PASS
+S2 baseline,plain append duplicates the crashed batch,3,3,true,PASS
+S2 baseline,checkpoint-first loses the crashed batch,3,3,true,PASS
+S3 (E1b),slow early steps: checkpoint repair re-runs exactly the expected steps,12,12,true,PASS
+S3 (E1b),repaired output equals a clean run,24,24,true,PASS
+S3/S4,"checkpoint repair re-runs exactly the expected steps (failure, refreshed input, modified output, new rules)",150,150,true,PASS
+S3/S4,repaired output equals a clean run,225,225,true,PASS
+S5,batch stopped exactly when expected,18,18,true,PASS
+S5/S6,no bad row reaches silver or gold (gold measured on the gold table),18,18,true,PASS
+S6,counts balance (Eq. 3),6,6,true,PASS
+S6,Spark split agrees with the reference rule,18,18,true,PASS
+S7,held product keeps the last known-good release,6,6,true,PASS
+S7/S8,"final state, first release tick and re-release as expected",21,21,true,PASS
+S8,carry forward: last released data used and labelled,3,3,true,PASS
+S8,exclude: values from the feed left empty and labelled,3,3,true,PASS
+S9,replayed older batch overwrites nothing; watermark stays,3,3,true,PASS
+S9 baseline,plain MERGE lets the older batch overwrite newer rows,3,3,true,PASS
+V-D,reprocessing with a corrected input equals a clean load,6,6,true,PASS
+V-D baseline,plain MERGE leaves removed rows behind,3,3,true,PASS
+VI-H,"transaction fails for the injected reason, rolls back and commits both tables together",3,3,true,PASS
+baseline,full rerun re-executes all four steps,75,75,true,PASS
+baseline,clock-driven publish mixes business dates,15,15,true,PASS
+baseline,checks after the write let bad rows into silver and gold,15,15,true,PASS
+baseline (E1b),full rerun re-executes all four steps,12,12,true,PASS
